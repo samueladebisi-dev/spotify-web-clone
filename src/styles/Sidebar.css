@@ -1,0 +1,131 @@
+.sidebar {
+  grid-area: sidebar;
+  background: var(--bg-elevated-base);
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  padding: 16px 8px;
+  overflow: hidden;
+  user-select: none;
+}
+
+.sidebar-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px 20px;
+}
+
+.logo-icon {
+  color: var(--green);
+  display: flex;
+  align-items: center;
+}
+
+.logo-text {
+  font-size: 1.3rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--text-base);
+}
+
+.sidebar-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-bottom: 20px;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 12px;
+  border-radius: 6px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--text-subdued);
+  transition: all 0.15s ease;
+  width: 100%;
+  text-align: left;
+}
+
+.nav-item:hover { color: var(--text-base); }
+.nav-item.active { color: var(--text-base); background: var(--bg-tinted-base); }
+
+.sidebar-section {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 8px 0;
+}
+
+.sidebar-action-btn {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--text-subdued);
+  border-radius: 6px;
+  transition: color 0.15s;
+  width: 100%;
+  text-align: left;
+}
+
+.sidebar-action-btn:hover { color: var(--text-base); }
+
+.action-icon {
+  width: 28px;
+  height: 28px;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.action-icon.plus { background: var(--text-subdued); color: var(--bg-base); }
+.action-icon.heart { background: linear-gradient(135deg, #450af5, #c4efd9); color: white; }
+
+.sidebar-divider {
+  height: 1px;
+  background: var(--bg-tinted-base);
+  margin: 8px 12px;
+}
+
+.sidebar-playlists {
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 4px 0;
+}
+
+.playlist-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  font-size: 0.8125rem;
+  color: var(--text-subdued);
+  border-radius: 4px;
+  transition: color 0.1s;
+  text-align: left;
+  width: 100%;
+  overflow: hidden;
+}
+
+.playlist-item span {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.playlist-item:hover { color: var(--text-base); }
+
+@media (max-width: 768px) {
+  .sidebar { display: none; }
+}

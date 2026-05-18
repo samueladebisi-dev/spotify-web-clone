@@ -1,0 +1,218 @@
+.player {
+  grid-area: player;
+  background: var(--bg-elevated-press);
+  border-radius: 8px;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  padding: 0 16px;
+  gap: 16px;
+  user-select: none;
+}
+
+/* LEFT */
+.player-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.player-art {
+  width: 52px;
+  height: 52px;
+  border-radius: 6px;
+  flex-shrink: 0;
+  position: relative;
+  overflow: hidden;
+  animation: spin-art 8s linear infinite paused;
+}
+
+.player-art.empty { background: var(--bg-tinted-base); }
+
+@keyframes spin-art {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.art-pattern {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.art-ring {
+  position: absolute;
+  border: 8px solid rgba(255,255,255,0.15);
+  border-radius: 50%;
+  width: 80%;
+  height: 80%;
+}
+
+.art-ring.inner { width: 40%; height: 40%; border-width: 5px; }
+
+.art-center {
+  width: 16px;
+  height: 16px;
+  background: rgba(0,0,0,0.6);
+  border-radius: 50%;
+  position: absolute;
+}
+
+.player-song-info { min-width: 0; flex: 1; }
+
+.player-song-title {
+  font-size: 0.875rem;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--text-base);
+}
+
+.player-song-artist {
+  font-size: 0.75rem;
+  color: var(--text-subdued);
+  margin-top: 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.player-icon-btn {
+  color: var(--text-subdued);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
+  border-radius: 4px;
+  transition: color 0.15s, transform 0.1s;
+  flex-shrink: 0;
+}
+
+.player-icon-btn:hover { color: var(--text-base); transform: scale(1.05); }
+.player-icon-btn.active { color: var(--green); }
+.player-icon-btn.active:hover { color: var(--green-bright); }
+
+.like-btn.liked { color: var(--green); }
+.like-btn.liked:hover { color: var(--green-bright); }
+
+/* CENTER */
+.player-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  min-width: 280px;
+  max-width: 480px;
+  width: 100%;
+}
+
+.player-controls {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.play-pause-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--text-base);
+  color: var(--bg-base);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.1s, background 0.15s;
+  flex-shrink: 0;
+}
+
+.play-pause-btn:hover { transform: scale(1.06); background: #f0f0f0; }
+.play-pause-btn:active { transform: scale(0.96); }
+
+.player-progress {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+}
+
+.time-label {
+  font-size: 0.7rem;
+  color: var(--text-subdued);
+  min-width: 30px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.progress-bar {
+  flex: 1;
+  padding: 8px 0;
+  cursor: pointer;
+}
+
+.progress-track {
+  height: 4px;
+  background: var(--bg-tinted-press);
+  border-radius: 2px;
+  position: relative;
+  overflow: visible;
+}
+
+.progress-fill {
+  height: 100%;
+  background: var(--text-base);
+  border-radius: 2px;
+  transition: width 0.25s linear;
+  position: relative;
+}
+
+.progress-bar:hover .progress-fill { background: var(--green); }
+
+.progress-thumb {
+  position: absolute;
+  top: 50%;
+  transform: translate(-50%, -50%) scale(0);
+  width: 12px;
+  height: 12px;
+  background: white;
+  border-radius: 50%;
+  transition: transform 0.15s;
+}
+
+.progress-bar:hover .progress-thumb { transform: translate(-50%, -50%) scale(1); }
+
+/* RIGHT */
+.player-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  justify-content: flex-end;
+}
+
+.volume-bar {
+  width: 90px;
+  padding: 8px 0;
+  cursor: pointer;
+}
+
+.volume-bar .progress-track { overflow: hidden; }
+.volume-bar:hover .progress-fill { background: var(--green); }
+
+@media (max-width: 900px) {
+  .player { grid-template-columns: 1fr auto; }
+  .player-right { display: none; }
+}
+
+@media (max-width: 640px) {
+  .player {
+    grid-template-columns: 1fr auto;
+    padding: 0 12px;
+  }
+  .player-center { min-width: 0; }
+  .player-controls { gap: 10px; }
+  .time-label { display: none; }
+}

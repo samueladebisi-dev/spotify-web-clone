@@ -1,0 +1,23 @@
+.app {
+  display: grid;
+  grid-template-columns: var(--sidebar-width) 1fr;
+  grid-template-rows: 1fr var(--player-height);
+  grid-template-areas:
+    "sidebar main"
+    "player player";
+  height: 100vh;
+  gap: 8px;
+  padding: 8px;
+  padding-top: 8px;
+  background: var(--bg-base);
+}
+
+@media (max-width: 768px) {
+  .app {
+    grid-template-columns: 1fr;
+    grid-template-rows: 1fr var(--player-height);
+    grid-template-areas: "main" "player";
+    padding: 0;
+    gap: 0;
+  }
+}

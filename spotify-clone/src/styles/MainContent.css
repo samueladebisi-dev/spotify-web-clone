@@ -1,0 +1,12 @@
+.main-content {
+  grid-area: main;
+  background: var(--bg-elevated-base);
+  border-radius: 8px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+@media (max-width: 768px) {
+  .main-content { border-radius: 0; }
+}
